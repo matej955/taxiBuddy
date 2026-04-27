@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaxiBuddy</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="phone" aria-label="TaxiBuddy ride comparison app">
+        <header class="status-bar" aria-label="Device status">
+          <span>9:41</span>
+          <span class="status-icons">LTE 100%</span>
+        </header>
+
+        <section class="top-panel">
+          <div>
+            <p class="eyebrow">TaxiBuddy</p>
+            <h1>Find the cheapest ride</h1>
+          </div>
+          <button class="icon-button" type="button" aria-label="Notifications">
+            <span></span>
+          </button>
+        </section>
+
+        <form class="search-panel" id="ride-form">
+          <label>
+            <span>Pickup</span>
+            <input
+              id="pickup-input"
+              type="text"
+              value="Current location"
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="pickup-suggestions"
+            />
+          </label>
+          <div class="suggestions" id="pickup-suggestions"></div>
+          <button class="secondary-button" id="location-button" type="button">
+            Use phone location
+          </button>
+          <p class="location-status" id="location-status">
+            Location permission has not been requested.
+          </p>
+          <label>
+            <span>Destination</span>
+            <input
+              id="destination-input"
+              type="text"
+              placeholder="Where to?"
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="destination-suggestions"
+              required
+            />
+          </label>
+          <div class="suggestions" id="destination-suggestions"></div>
+          <button class="primary-button" type="submit">Compare prices</button>
+        </form>
+
+        <section class="map-panel" aria-label="Route preview">
+          <div class="route-line"></div>
+          <div class="pin pickup-pin"></div>
+          <div class="pin destination-pin"></div>
+          <div class="vehicle vehicle-a"></div>
+          <div class="vehicle vehicle-b"></div>
+        </section>
+
+        <section class="result-panel" aria-live="polite">
+          <div class="result-header">
+            <div>
+              <p class="eyebrow">Best option</p>
+              <h2 id="best-title">Enter a destination</h2>
+            </div>
+            <p id="best-price" class="best-price">--</p>
+          </div>
+
+          <div class="provider-list" id="provider-list">
+            <article class="empty-state">
+              Type a destination to compare estimated Bolt and Uber prices.
+            </article>
+          </div>
+
+          <button class="primary-button order-button" id="order-button" type="button" disabled>
+            Order cheapest ride
+          </button>
+          <p class="fine-print" id="integration-note">
+            Demo estimates use local mock adapters. Real booking requires approved provider API access.
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
